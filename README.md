@@ -1,41 +1,148 @@
-<<<<<<< HEAD
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+1. Deskripsi Singkat Proyek
 
-## Getting Started
+Website Pencatatan Penjualan Produk Jajanan Harian Ibu Iyos merupakan aplikasi berbasis web yang dikembangkan untuk mempermudah proses pencatatan transaksi penjualan secara digital. Sistem ini dibangun menggunakan React sebagai antarmuka (frontend), Express.js sebagai REST API (backend), dan PostgreSQL sebagai basis data untuk penyimpanan data penjualan secara terstruktur.
 
-First, run the development server:
+Aplikasi ini dirancang untuk membantu UMKM dalam melakukan pencatatan penjualan harian secara efektif, terorganisir, serta meminimalisir kesalahan pencatatan manual.
 
-```bash
+2. Latar Belakang
+
+Proses pencatatan penjualan pada UMKM masih banyak dilakukan secara manual menggunakan buku tulis sehingga rentan hilang, tidak akurat, dan sulit dalam proses rekapitulasi harian maupun bulanan. Oleh karena itu, diperlukan suatu sistem pencatatan penjualan berbasis web untuk mempermudah proses dokumentasi, penyimpanan data, dan penyusunan laporan penjualan.
+
+3. Tujuan Pengembangan Sistem
+
+Tujuan pengembangan aplikasi ini adalah:
+
+Menyediakan sistem pencatatan penjualan yang mudah digunakan oleh UMKM.
+
+Meningkatkan efisiensi pencatatan dan penyimpanan data penjualan harian.
+
+Menyediakan basis data terpusat yang memudahkan proses pelaporan dan analisis penjualan.
+
+4. Manfaat Sistem
+
+Mempermudah pencatatan transaksi penjualan harian.
+
+Meminimalisir kesalahan perhitungan manual.
+
+Mempercepat proses pencarian dan pelaporan data.
+
+Data tersimpan aman dan dapat diakses kapan saja.
+
+5. Ruang Lingkup Proyek
+
+Sistem mencatat data produk dan transaksi penjualan.
+
+Sistem memungkinkan CRUD (Create, Read, Update, Delete) data produk dan penjualan.
+
+Sistem menyediakan REST API untuk komunikasi antara frontend dan backend.
+
+🛠️ Tech Stack
+Layer	Teknologi
+Frontend	React (Vite), JavaScript, Tailwind CSS
+Backend	Node.js, Express.js (REST API)
+Database	PostgreSQL
+Package Manager	npm
+Tools Tambahan	Sequelize / Prisma (opsional), Postman
+✨ Fitur Utama
+
+✅ CRUD Data Produk
+
+✅ CRUD Data Penjualan
+
+📅 Pencatatan transaksi harian
+
+📊 Rekap penjualan (harian/bulanan) (opsional untuk pengembangan selanjutnya)
+
+🧱 Arsitektur Sistem
+Frontend (React + Tailwind)  →  REST API (Express)  →  PostgreSQL Database
+
+🗂️ ERD (Entity Relationship Diagram)
+┌───────────────┐           ┌────────────────────┐
+│    Produk      │ 1       ∞ │     Penjualan       │
+├───────────────┤           ├────────────────────┤
+│ id (PK)        │◄─────────│ id (PK)             │
+│ nama_produk    │          │ produk_id (FK)      │
+│ harga_satuan   │          │ tanggal_penjualan   │
+│ kategori       │          │ jumlah              │
+└───────────────┘          │ total               │
+                            └────────────────────┘
+
+🔗 API Endpoint Documentation
+Method	Endpoint	Deskripsi
+Produk		
+GET	/api/produk	Menampilkan seluruh produk
+GET	/api/produk/:id	Menampilkan produk berdasarkan ID
+POST	/api/produk	Menambahkan produk baru
+PUT	/api/produk/:id	Mengubah data produk
+DELETE	/api/produk/:id	Menghapus data produk
+Penjualan		
+GET	/api/penjualan	Menampilkan semua transaksi penjualan
+POST	/api/penjualan	Menambahkan transaksi penjualan
+PUT	/api/penjualan/:id	Mengubah data penjualan
+DELETE	/api/penjualan/:id	Menghapus data penjualan
+🚀 Setup Development
+Prerequisites
+
+Node.js 18+
+
+npm
+
+PostgreSQL
+
+Frontend Installation
+# Clone repository
+git clone https://github.com/rubyabim/website-pencatatan-ibuiyos.git
+cd website-pencatatan-ibuiyos
+
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Backend Installation (Express + PostgreSQL)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Jika backend berada di folder terpisah, masuk ke folder backend (misal: /server)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+cd server
+npm install
+npm run dev
 
-## Learn More
+📁 Struktur Proyek (Frontend)
+website-pencatatan-ibuiyos/
+├── src/
+│   ├── components/          # Reusable components
+│   ├── pages/               # Halaman utama
+│   ├── services/            # API services
+│   └── styles/              # Style & konfigurasi Tailwind
+├── public/
+├── package.json
+└── tailwind.config.js
 
-To learn more about Next.js, take a look at the following resources:
+🌐 Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Buat file .env pada backend:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+DB_HOST=localhost
+DB_USER=postgres
+DB_PASSWORD=yourpassword
+DB_NAME=penjualan_ibu_iyos
+DB_PORT=5432
 
-## Deploy on Vercel
+📦 Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Aplikasi frontend dapat di-deploy pada:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
-# website-pencatatan-ibuiyos
-“Website Pencatatan Penjualan Produk Jajanan Harian Ibu Iyos Berbasis React dan REST API” bertujuan untuk membuat sistem pencatatan penjualan harian secara online menggunakan React sebagai tampilan utama dan REST API untuk mengelola data, sehingga proses pencatatan menjadi lebih mudah, cepat, dan teratur.
->>>>>>> ffe9beb781cc2f02d6731cf259f1a799946a3b9a
+Vercel
+
+Netlify
+
+Render
+
+Backend dapat di-deploy pada:
+
+Render
+
+Railway
+
+VPS
